@@ -1,0 +1,32 @@
+name: FNE-NX9 read-only OEM unlock diagnostic tests
+
+on:
+  push:
+    branches:
+      - research/oem-unlock-observation-20261212
+    paths:
+      - "tools/collect_fne_oem_unlock_signals_readonly.py"
+      - "tests/test_collect_fne_oem_unlock_signals_readonly.py"
+      - ".github/workflows/test-oem-unlock-readonly-diagnostic.yml"
+  pull_request:
+    paths:
+      - "tools/collect_fne_oem_unlock_signals_readonly.py"
+      - "tests/test_collect_fne_oem_unlock_signals_readonly.py"
+      - ".github/workflows/test-oem-unlock-readonly-diagnostic.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run read-only collector regression tests
+        run: python -m unittest discover -s tests -p "test_collect_fne_oem_unlock_signals_readonly.py" -v
